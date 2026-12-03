@@ -157,7 +157,7 @@ public class AttackIndicator extends Tag {
 		sprite.visible = bg.visible;
 
 		if (sprite.width() > 20 || sprite.height() > 20){
-			sprite.scale.set(PixelScene.align(20f/Math.max(sprite.width(), sprite.height())));
+			sprite.scale.set(sprite.scale.x * PixelScene.align(20f/Math.max(sprite.width(), sprite.height())));
 		}
 
 		add( sprite );
@@ -175,6 +175,16 @@ public class AttackIndicator extends Tag {
 	
 	private synchronized void visible( boolean value ) {
 		bg.visible = value;
+	}
+
+	@Override
+	protected void onPointerDown() {
+		if (enabled && Dungeon.hero.ready) brightnessWithColor(1.5f);
+	}
+
+	@Override
+	protected void onPointerUp() {
+		if (enabled && Dungeon.hero.ready) brightnessWithColor(1f);
 	}
 	
 	@Override

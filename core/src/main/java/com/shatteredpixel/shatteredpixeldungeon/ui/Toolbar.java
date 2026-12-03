@@ -377,6 +377,7 @@ public class Toolbar extends Component {
 				arrow.x = left() + (width - arrow.width())/2;
 				arrow.y = bottom()-arrow.height-1;
 				arrow.angle = bottom() == camera().height ? 0 : 180;
+				PixelScene.align(arrow);
 			}
 
 			@Override
@@ -429,6 +430,7 @@ public class Toolbar extends Component {
 								if (b.misc2() != null) items.add(0, b.misc2());
 								if (b.artifact() != null) items.add(0, b.artifact());
 								if (b.armor() != null) items.add(0, b.armor());
+								if (b.secondWep() != null) items.add(0, b.secondWep());
 								if (b.weapon() != null) items.add(0, b.weapon());
 							}
 
@@ -479,6 +481,43 @@ public class Toolbar extends Component {
 				else				return null;
 			}
 		});
+
+		//hidden button for showing the inventory pane on non-full UI if bag button is pressed
+		if (SPDSettings.interfaceSize() != 2){
+			for (int i = 1; i <= 5; i++){
+				final int index = i;
+				add(new Button(){
+					@Override
+					protected void onClick() {
+						if (Dungeon.hero != null && Dungeon.hero.ready && !GameScene.cancel()) {
+							ArrayList<Bag> bags = Dungeon.hero.belongings.getBags();
+							if (index <= bags.size()){
+								GameScene.show(new WndBag(bags.get(index-1)));
+							} else {
+								GameScene.show(new WndBag(Dungeon.hero.belongings.backpack));
+							}
+
+						}
+					}
+
+					@Override
+					public GameAction keyAction() {
+						switch (index){
+							case 1: default:
+								return SPDAction.BAG_1;
+							case 2:
+								return SPDAction.BAG_2;
+							case 3:
+								return SPDAction.BAG_3;
+							case 4:
+								return SPDAction.BAG_4;
+							case 5:
+								return SPDAction.BAG_5;
+						}
+					}
+				});
+			}
+		}
 
 		add(pickedUp = new PickedUpItem());
 	}

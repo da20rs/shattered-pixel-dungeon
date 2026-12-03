@@ -83,7 +83,7 @@ public abstract class CrystalWispSprite extends MobSprite {
 	}
 
 	@Override
-	public synchronized void attack(int cell) {
+	public void attack(int cell) {
 		super.attack(cell);
 		parent.add(new AlphaTweener(light, 1f, 0.2f) {
 			@Override
@@ -141,11 +141,6 @@ public abstract class CrystalWispSprite extends MobSprite {
 		super.point(p);
 		baseY = y;
 		return p;
-	}
-
-	@Override
-	public void move(int from, int to) {
-		super.move(from, to);
 	}
 
 	@Override
