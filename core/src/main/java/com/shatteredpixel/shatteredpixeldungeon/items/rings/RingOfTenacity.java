@@ -62,6 +62,7 @@ public class RingOfTenacity extends Ring {
 		//(HT - HP)/HT = heroes current % missing health.
 		//aumentei o buff pro anel valer a pena
 		return (float)Math.pow(0.75, 1.15*getBuffedBonus( t, Tenacity.class)*((float)(t.HT - t.HP)/t.HT));
+	}
 
 	public class Tenacity extends RingBuff {}
 
